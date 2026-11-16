@@ -1,37 +1,56 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Poppins, Pacifico } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+import { CartProvider } from "@/components/cart/cart-provider";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const pacifico = Pacifico({
+  variable: "--font-pacifico",
   subsets: ["latin"],
+  weight: ["400"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Z.ai Code Scaffold - AI-Powered Development",
-  description: "Modern Next.js scaffold optimized for AI-powered development with Z.ai. Built with TypeScript, Tailwind CSS, and shadcn/ui.",
-  keywords: ["Z.ai", "Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "AI development", "React"],
-  authors: [{ name: "Z.ai Team" }],
+  title: "Slice Hub | Pizza & Fast Food in Rawalpindi",
+  description:
+    "Premium pizza, burgers, shawarma and fast food in Rawalpindi. Freshly prepared, 100% halal, and delivered fast. Order directly on WhatsApp.",
+  keywords: [
+    "Slice Hub",
+    "SliceHub",
+    "pizza Rawalpindi",
+    "fast food Rawalpindi",
+    "burger delivery Rawalpindi",
+    "shawarma Rawalpindi",
+    "WhatsApp order food",
+    "zinger burger Rawalpindi",
+    "best pizza in rawalpindi",
+  ],
+  authors: [{ name: "Slice Hub" }],
   icons: {
-    icon: "https://z-cdn.chatglm.cn/z-ai/static/logo.svg",
+    icon: "/logo.svg",
   },
   openGraph: {
-    title: "Z.ai Code Scaffold",
-    description: "AI-powered development with modern React stack",
-    url: "https://chat.z.ai",
-    siteName: "Z.ai",
+    title: "Slice Hub | Pizza & Fast Food in Rawalpindi",
+    description:
+      "Premium pizza, burgers, shawarma and fast food in Rawalpindi. Freshly prepared, 100% halal, and delivered fast. Order directly on WhatsApp.",
+    url: "https://slicehubpizza.vercel.app",
+    siteName: "Slice Hub",
+    locale: "en_PK",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Z.ai Code Scaffold",
-    description: "AI-powered development with modern React stack",
+    title: "Slice Hub | Pizza & Fast Food in Rawalpindi",
+    description:
+      "Premium pizza, burgers, shawarma and fast food in Rawalpindi. Order on WhatsApp.",
   },
 };
 
@@ -43,9 +62,9 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
+        className={`${poppins.variable} ${pacifico.variable} antialiased bg-background text-foreground`}
       >
-        {children}
+        <CartProvider>{children}</CartProvider>
         <Toaster />
       </body>
     </html>
