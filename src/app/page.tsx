@@ -4,15 +4,17 @@ import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import { Hero } from "@/components/sections/hero";
 import { CategoryCarousel } from "@/components/sections/category-carousel";
+import { PopularNow } from "@/components/sections/popular";
 import { DealsGrid } from "@/components/sections/deals-grid";
 import { SignatureMenu } from "@/components/sections/signature-menu";
 import { FullMenu } from "@/components/sections/full-menu";
 import { CtaBanner } from "@/components/sections/cta-banner";
 import { Testimonials } from "@/components/sections/testimonials";
+import { ItemModal } from "@/components/menu/item-modal";
 import type { Deal, MenuItem, Category } from "@/lib/types";
 import { ArrowRight } from "lucide-react";
 
-export const dynamic = "force-dynamic";
+export const instant = false;
 
 const SIGNATURE_SLUGS = [
   "chicken-tikka",
@@ -53,6 +55,9 @@ export default async function Home() {
       <main className="flex-1">
         <Hero />
         <CategoryCarousel categories={categoriesTyped} />
+
+        {/* Popular This Week — KFC/FoodPanda style most-ordered rail */}
+        <PopularNow items={allItems as MenuItem[]} />
 
         {/* Today's Best Deals — preview (GRID, not full-width) */}
         <section id="deals" className="py-12 sm:py-16 bg-white">
@@ -127,6 +132,9 @@ export default async function Home() {
       </main>
 
       <Footer />
+
+      {/* Item detail modal (sizes, extras, quantity) */}
+      <ItemModal />
     </div>
   );
 }

@@ -11,6 +11,7 @@ export type CartLine =
       slug: string;
       name: string;
       size: string | null; // e.g. "Regular (7\")"
+      extras?: string[]; // e.g. ["Extra Cheese", "Garlic Dip"]
       price: number;
       qty: number;
       image: string;
@@ -91,9 +92,13 @@ export const useCart = create<CartState>()(
               l.kind === "item"
                 ? `${l.name}${l.size ? ` — ${l.size}` : ""}`
                 : `${l.name}`;
+            const extras =
+              l.kind === "item" && l.extras && l.extras.length > 0
+                ? `\n    + ${l.extras.join(", ")}`
+                : "";
             return `${i + 1}. ${label} × ${l.qty} — Rs. ${(l.price * l.qty).toLocaleString(
               "en-PK"
-            )}`;
+            )}${extras}`;
           }),
           ``,
           `*Total: Rs. ${t.toLocaleString("en-PK")}*`,

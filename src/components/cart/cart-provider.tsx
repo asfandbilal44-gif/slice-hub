@@ -9,6 +9,7 @@ import {
   SheetDescription,
 } from "@/components/ui/sheet";
 import { useCart } from "@/store/cart";
+import { useFavorites } from "@/store/favorites";
 import { siteConfig, formatRs } from "@/lib/site";
 import { Minus, Plus, Trash2, ShoppingBag, X, MessageCircle } from "lucide-react";
 
@@ -21,6 +22,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
+    // favourites hydrate after mount — prevents SSR/CSR text mismatch
+    void useFavorites.persist.rehydrate();
   }, []);
 
   return (
@@ -125,6 +128,11 @@ function CartDrawer({
                     {l.kind === "item" && l.size && (
                       <p className="text-xs text-muted-foreground mt-0.5">
                         {l.size}
+                      </p>
+                    )}
+                    {l.kind === "item" && l.extras && l.extras.length > 0 && (
+                      <p className="text-[11px] text-yellow-dark mt-0.5 leading-snug">
+                        + {l.extras.join(", ")}
                       </p>
                     )}
                     {l.kind === "deal" && (

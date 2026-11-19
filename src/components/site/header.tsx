@@ -3,7 +3,8 @@
 import { useState, useEffect } from "react";
 import { siteConfig } from "@/lib/site";
 import { useCart } from "@/store/cart";
-import { Menu, X, ShoppingBag, MessageCircle } from "lucide-react";
+import { useFavorites } from "@/store/favorites";
+import { Menu, X, ShoppingBag, MessageCircle, Heart } from "lucide-react";
 
 const navLinks = [
   { label: "Home", href: "#home" },
@@ -18,6 +19,7 @@ export function Header() {
   const [mounted, setMounted] = useState(false);
   const count = useCart((s) => s.count());
   const setOpen = useCart((s) => s.setOpen);
+  const favCount = useFavorites((s) => s.count());
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -27,6 +29,11 @@ export function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const showFavs = () => {
+    setMobileOpen(false);
+    window.dispatchEvent(new Event("slicehub:show-favs"));
+  };
 
   return (
     <header
@@ -50,7 +57,7 @@ export function Header() {
           </a>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
             {navLinks.map((l) => (
               <a
                 key={l.href}
@@ -65,6 +72,19 @@ export function Header() {
 
           {/* Right actions */}
           <div className="flex items-center gap-2">
+            {/* Favourites */}
+            <button
+              onClick={showFavs}
+              className="relative h-10 sm:h-11 w-10 sm:w-11 rounded-full bg-cream hover:bg-yellow/20 border border-border flex items-center justify-center transition"
+              aria-label="View favourites"
+            >
+              <Heart className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
+              {mounted && favCount > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 rounded-full bg-tomato text-white text-xs font-bold flex items-center justify-center">
+                  {favCount}
+                </span>
+              )}
+            </button>
             <button
               onClick={() => setOpen(true)}
               className="relative flex items-center gap-2 rounded-full bg-cream hover:bg-yellow/20 border border-border px-3 sm:px-4 h-10 sm:h-11 transition"
@@ -104,7 +124,7 @@ export function Header() {
       {/* Mobile menu */}
       {mobileOpen && (
         <div className="md:hidden bg-white border-t border-border">
-          <nav className="container mx-auto max-w-6xl px-4 py-3 flex flex-col gap-1">
+          <nav className="container mx-auto max-w-6xl px-4 py-3 flex flex-col gap-1" aria-label="Mobile navigation">
             {navLinks.map((l) => (
               <a
                 key={l.href}
@@ -115,6 +135,18 @@ export function Header() {
                 {l.label}
               </a>
             ))}
+            <button
+              onClick={showFavs}
+              className="flex items-center gap-2 px-4 py-3 rounded-xl font-medium hover:bg-yellow/15 transition text-left"
+            >
+              <Heart className="h-4 w-4 fill-tomato/20 text-tomato" />
+              My Favourites
+              {mounted && favCount > 0 && (
+                <span className="text-[10px] font-bold rounded-full bg-tomato text-white px-1.5 py-0.5">
+                  {favCount}
+                </span>
+              )}
+            </button>
             <a
               href={`https://wa.me/${siteConfig.phoneIntl}`}
               target="_blank"

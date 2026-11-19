@@ -4,9 +4,12 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import type { MenuItem } from "@/lib/types";
 import { pizzaSizes, itemPrice } from "@/lib/types";
+import { ratingFor } from "@/lib/food-flags";
 import { useCart } from "@/store/cart";
+import { useFavorites } from "@/store/favorites";
+import { useItemModal } from "@/store/modal";
 import { formatRs } from "@/lib/site";
-import { Plus, Check, ArrowRight } from "lucide-react";
+import { Plus, Check, ArrowRight, Heart, Star } from "lucide-react";
 
 const badgeStyles: Record<string, string> = {
   "BEST SELLER": "bg-yellow text-ink",
@@ -27,8 +30,8 @@ export function SignatureMenu({ items }: { items: MenuItem[] }) {
               Signature Menu
             </h2>
             <p className="text-sm text-muted-foreground mt-1.5 max-w-md">
-              The dishes {`Rawalpindi`} orders again. Pick a pizza size on the card
-              before it lands in your bag.
+              The dishes {`Rawalpindi`} orders again. Tap a dish for sizes &amp;
+              extras.
             </p>
           </div>
           <a
@@ -61,14 +64,19 @@ export function SignatureMenu({ items }: { items: MenuItem[] }) {
 
 function MenuCard({ item, index }: { item: MenuItem; index: number }) {
   const add = useCart((s) => s.add);
+  const openItem = useItemModal((s) => s.openItem);
+  const favIds = useFavorites((s) => s.ids);
+  const isFav = favIds.includes(item.slug);
   const [added, setAdded] = useState(false);
   const sizes = item.hasSizes ? pizzaSizes(item) : [];
   const [sizeIdx, setSizeIdx] = useState(0);
   const currentPrice = item.hasSizes
     ? sizes[sizeIdx].price
     : itemPrice(item);
+  const { rating, reviews } = ratingFor(item.slug);
 
-  const handleAdd = () => {
+  const handleAdd = (e: React.MouseEvent) => {
+    e.stopPropagation();
     if (item.hasSizes) {
       const sz = sizes[sizeIdx];
       add({
@@ -106,11 +114,15 @@ function MenuCard({ item, index }: { item: MenuItem; index: number }) {
       viewport={{ once: true, margin: "-40px" }}
       transition={{ delay: Math.min(index * 0.06, 0.3) }}
       whileHover={{ y: -4 }}
-      className="group flex flex-col rounded-3xl bg-white border border-border overflow-hidden shadow-card hover:shadow-pop transition-all"
+      onClick={() => openItem(item)}
+      onKeyDown={(e) => e.key === "Enter" && openItem(item)}
+      role="button"
+      tabIndex={0}
+      aria-label={`View details for ${item.name}`}
+      className="group flex flex-col rounded-3xl bg-white border border-border overflow-hidden shadow-card hover:shadow-pop transition-all cursor-pointer"
     >
       {/* Image */}
       <div className="relative h-40 sm:h-44 overflow-hidden">
-        { }
         <img
           src={item.image}
           alt={item.name}
@@ -124,13 +136,36 @@ function MenuCard({ item, index }: { item: MenuItem; index: number }) {
             {item.badge}
           </span>
         )}
+        {/* Favourite heart */}
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            useFavorites.getState().toggle(item.slug);
+          }}
+          className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/95 shadow-card flex items-center justify-center transition hover:scale-110"
+          aria-label={isFav ? "Remove from favourites" : "Add to favourites"}
+          aria-pressed={isFav}
+        >
+          <Heart
+            className={`h-4 w-4 transition ${
+              isFav ? "fill-tomato text-tomato" : "text-muted-foreground"
+            }`}
+          />
+        </button>
       </div>
 
       {/* Content */}
       <div className="flex flex-col flex-1 p-3.5 sm:p-4">
-        <p className="text-[10px] font-bold uppercase tracking-widest text-tomato/80">
-          {item.category.name}
-        </p>
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-tomato/80">
+            {item.category.name}
+          </p>
+          <span className="flex items-center gap-1 bg-yellow/15 rounded-full px-2 py-0.5">
+            <Star className="h-3 w-3 fill-yellow-dark text-yellow-dark" />
+            <span className="text-[11px] font-bold">{rating.toFixed(1)}</span>
+            <span className="text-[10px] text-muted-foreground">({reviews}+)</span>
+          </span>
+        </div>
         <h3 className="font-bold text-sm sm:text-base leading-tight mt-0.5">
           {item.name}
         </h3>
@@ -144,7 +179,10 @@ function MenuCard({ item, index }: { item: MenuItem; index: number }) {
             {sizes.map((sz, idx) => (
               <button
                 key={sz.short}
-                onClick={() => setSizeIdx(idx)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSizeIdx(idx);
+                }}
                 className={`flex-1 rounded-full text-[11px] font-semibold px-2 py-1.5 transition ${
                   idx === sizeIdx
                     ? "bg-ink text-white"
