@@ -12,6 +12,7 @@ import { FullMenu } from "@/components/sections/full-menu";
 import { RecentlyViewed } from "@/components/sections/recently-viewed";
 import { CtaBanner } from "@/components/sections/cta-banner";
 import { Testimonials } from "@/components/sections/testimonials";
+import { LocationSection } from "@/components/sections/location";
 import { ItemModal } from "@/components/menu/item-modal";
 import type { Deal, MenuItem, Category } from "@/lib/types";
 import { ArrowRight } from "lucide-react";
@@ -135,6 +136,9 @@ export default async function Home() {
 
         <CtaBanner />
         <Testimonials />
+
+        {/* Find Us — Google Map embed + address + directions */}
+        <LocationSection />
       </main>
 
       <Footer />

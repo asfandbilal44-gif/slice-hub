@@ -14,6 +14,13 @@ const CHICKEN_IMG = "photo-1626645738196-c2a7c87a8f58";
 const DRINK_IMG = "photo-1629186235045-80d4147d90dc";
 const PIZZA2_IMG = "photo-1565299624946-b28f40a0ae38";
 
+// Brand drink photos (OSS-hosted, verified reachable)
+const COKE_CAN = "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9ce794118be7.png";
+const PEPSI_BOTTLE = "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/84b53e09bc1f.jpg";
+const SPRITE_BOTTLE = "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2ffe6353b417.jpeg";
+const COKE_LARGE = "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0a73037fc490.jpg";
+const DRINKS_CAT = "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0698119c1238.jpg";
+
 async function main() {
   console.log("Seeding Slice Hub database...");
 
@@ -27,7 +34,7 @@ async function main() {
     { slug: "platters", name: "Platters", description: "Sharing plates for the table", image: img(PLATTER_IMG), sortOrder: 6 },
     { slug: "fries", name: "Fries", description: "Masala, loaded and mayo fries", image: img(FRIES_IMG), sortOrder: 7 },
     { slug: "fried-chicken", name: "Fried Chicken", description: "Wings, nuggets and oven bakes", image: img(CHICKEN_IMG), sortOrder: 8 },
-    { slug: "drinks", name: "Drinks", description: "Chilled bottles from 300ml to 1.5L", image: img(DRINK_IMG), sortOrder: 9 },
+    { slug: "drinks", name: "Drinks", description: "Chilled bottles from 300ml to 1.5L", image: DRINKS_CAT, sortOrder: 9 },
   ];
 
   for (const c of categories) {
@@ -61,15 +68,15 @@ async function main() {
     // Pizza (hasSizes)
     { slug: "chicken-tikka", name: "Chicken Tikka", description: "Smoky tikka chicken, onions, capsicum and mozzarella on a hand-tossed base.", category: "pizza", image: img(PIZZA_IMG), badge: "BEST SELLER", hasSizes: true, priceRegular: 550, priceMedium: 1150, priceLarge: 1400, sortOrder: 1 },
     { slug: "chicken-fajita", name: "Chicken Fajita", description: "Grilled fajita chicken, peppers and a smoky chipotle-mayo drizzle.", category: "pizza", image: img(PIZZA2_IMG), badge: null, hasSizes: true, priceRegular: 550, priceMedium: 1150, priceLarge: 1400, sortOrder: 2 },
-    { slug: "chicken-supreme", name: "Chicken Supreme", description: "Loaded with chicken tikka, onions, capsicum, mushroom, olives and jalapeño.", category: "pizza", image: img("photo-1574071318508-1cdbdeb80afc"), badge: "SIGNATURE", hasSizes: true, priceRegular: 650, priceMedium: 1250, priceLarge: 1600, sortOrder: 3 },
+    { slug: "chicken-supreme", name: "Chicken Supreme", description: "Loaded with chicken tikka, onions, capsicum, mushroom, olives and jalapeño.", category: "pizza", image: img("photo-1571997478779-2adcbbe9ab2f"), badge: "SIGNATURE", hasSizes: true, priceRegular: 650, priceMedium: 1250, priceLarge: 1600, sortOrder: 3 },
     { slug: "creamy-crust", name: "Creamy Crust", description: "San Marzano tomato sauce, fresh basil and double mozzarella.", category: "pizza", image: img("photo-1571997478779-2adcbbe9ab2f"), badge: null, hasSizes: true, priceRegular: 550, priceMedium: 1150, priceLarge: 1400, sortOrder: 4 },
     { slug: "smoky-bbq-chicken", name: "Smoky BBQ Chicken", description: "BBQ-glazed chicken, red onion and a molten mozzarella-cheddar blend.", category: "pizza", image: img("photo-1593560708920-61dd98c46a4e"), badge: null, hasSizes: true, priceRegular: 550, priceMedium: 1150, priceLarge: 1400, sortOrder: 5 },
-    { slug: "chicken-tandoori", name: "Chicken Tandoori", description: "Tandoor-spiced chicken, onions and peppers under a blanket of mozzarella.", category: "pizza", image: img("photo-1604382355076-af4b0ebee036"), badge: null, hasSizes: true, priceRegular: 550, priceMedium: 1150, priceLarge: 1400, sortOrder: 6 },
+    { slug: "chicken-tandoori", name: "Chicken Tandoori", description: "Tandoor-spiced chicken, onions and peppers under a blanket of mozzarella.", category: "pizza", image: img("photo-1513104890138-7c749659a591"), badge: null, hasSizes: true, priceRegular: 550, priceMedium: 1150, priceLarge: 1400, sortOrder: 6 },
     { slug: "slice-hub-special", name: "Slice Hub Special", description: "A house combination of the toppings our Rawalpindi regulars ask for most.", category: "pizza", image: img("photo-1513104890138-7c749659a591"), badge: null, hasSizes: true, priceRegular: 650, priceMedium: 1250, priceLarge: 1600, sortOrder: 7 },
     { slug: "behari-kabab", name: "Behari Kabab", description: "Tender beef kabab with a blend of aromatic spices.", category: "pizza", image: img("photo-1565299624946-b28f40a0ae38"), badge: null, hasSizes: true, priceRegular: 650, priceMedium: 1250, priceLarge: 1600, sortOrder: 8 },
-    { slug: "kabab-stuffer", name: "Kabab Stuffer", description: "Seasoned kabab and chicken with fresh vegetables, stuffed through the pie.", category: "pizza", image: img("photo-1574071318508-1cdbdeb80afc"), badge: null, hasSizes: true, priceRegular: 650, priceMedium: 1250, priceLarge: 1600, sortOrder: 9 },
+    { slug: "kabab-stuffer", name: "Kabab Stuffer", description: "Seasoned kabab and chicken with fresh vegetables, stuffed through the pie.", category: "pizza", image: img("photo-1593560708920-61dd98c46a4e"), badge: null, hasSizes: true, priceRegular: 650, priceMedium: 1250, priceLarge: 1600, sortOrder: 9 },
     { slug: "malai-boti", name: "Malai Boti", description: "Creamy malai boti chicken, mild spices and melted cheese on a hand-tossed base.", category: "pizza", image: img("photo-1593560708920-61dd98c46a4e"), badge: null, hasSizes: true, priceRegular: 650, priceMedium: 1250, priceLarge: 1600, sortOrder: 10 },
-    { slug: "crown-crust", name: "Crown Crust", description: "A cheese-stuffed crown crust with mozzarella, cheddar and the house special topping.", category: "pizza", image: img("photo-1604382355076-af4b0ebee036"), badge: null, hasSizes: true, priceRegular: 650, priceMedium: 1250, priceLarge: 1600, sortOrder: 11 },
+    { slug: "crown-crust", name: "Crown Crust", description: "A cheese-stuffed crown crust with mozzarella, cheddar and the house special topping.", category: "pizza", image: img("photo-1565299624946-b28f40a0ae38"), badge: null, hasSizes: true, priceRegular: 650, priceMedium: 1250, priceLarge: 1600, sortOrder: 11 },
     { slug: "peri-peri-chicken", name: "Peri Peri Chicken", description: "Mozzarella, cheddar, chicken tikka, onions and a fiery peri peri sauce.", category: "pizza", image: img("photo-1571997478779-2adcbbe9ab2f"), badge: "SPICY", hasSizes: true, priceRegular: 650, priceMedium: 1250, priceLarge: 1600, sortOrder: 12 },
     { slug: "kabab-bite", name: "Kabab Bite", description: "Bite-size beef kabab, onions and warm spices over mozzarella.", category: "pizza", image: img("photo-1513104890138-7c749659a591"), badge: null, hasSizes: true, priceRegular: 550, priceMedium: 1150, priceLarge: 1400, sortOrder: 13 },
 
@@ -88,16 +95,16 @@ async function main() {
 
     // Rolls
     { slug: "2-bihari-rolls", name: "2-Bihari Rolls", description: "Two bihari-spiced rolls with crispy chicken and tangy mayo.", category: "rolls", image: img(ROLL_IMG), badge: null, hasSizes: false, price: 600, sortOrder: 1 },
-    { slug: "2-malai-boti-rolls", name: "2-Malai Boti Rolls", description: "Two rolls of creamy malai boti chicken in a flaky paratha.", category: "rolls", image: img("photo-1626082927389-6cd65c9a8590"), badge: null, hasSizes: false, price: 600, sortOrder: 2 },
-    { slug: "zinger-paratha-roll", name: "Zinger Paratha Roll", description: "Crispy chicken fillet wrapped in a flaky paratha with tangy mayo.", category: "rolls", image: img("photo-1601050690597-df0568f6c7e7"), badge: null, hasSizes: false, price: 270, sortOrder: 3 },
+    { slug: "2-malai-boti-rolls", name: "2-Malai Boti Rolls", description: "Two rolls of creamy malai boti chicken in a flaky paratha.", category: "rolls", image: img("photo-1626242108323-cc46c98acdea"), badge: null, hasSizes: false, price: 600, sortOrder: 2 },
+    { slug: "zinger-paratha-roll", name: "Zinger Paratha Roll", description: "Crispy chicken fillet wrapped in a flaky paratha with tangy mayo.", category: "rolls", image: img("photo-1626242108323-cc46c98acdea"), badge: null, hasSizes: false, price: 270, sortOrder: 3 },
     { slug: "zinger-cheese-paratha-roll", name: "Zinger Cheese Paratha Roll", description: "Crispy chicken fillet, melted cheese and tangy mayo in a flaky paratha.", category: "rolls", image: img("photo-1626242108323-cc46c98acdea"), badge: null, hasSizes: false, price: 320, sortOrder: 4 },
-    { slug: "chicken-paratha-roll", name: "Chicken Paratha Roll", description: "Grilled chicken, cheese and a trio of house sauces rolled together.", category: "rolls", image: img("photo-1601050690597-df0568f6c7e7"), badge: null, hasSizes: false, price: 270, sortOrder: 5 },
-    { slug: "chicken-cheese-paratha-roll", name: "Chicken Cheese Paratha Roll", description: "Grilled chicken, melted cheese and a trio of house sauces rolled together.", category: "rolls", image: img("photo-1626082927389-6cd65c9a8590"), badge: null, hasSizes: false, price: 300, sortOrder: 6 },
+    { slug: "chicken-paratha-roll", name: "Chicken Paratha Roll", description: "Grilled chicken, cheese and a trio of house sauces rolled together.", category: "rolls", image: img("photo-1626242108323-cc46c98acdea"), badge: null, hasSizes: false, price: 270, sortOrder: 5 },
+    { slug: "chicken-cheese-paratha-roll", name: "Chicken Cheese Paratha Roll", description: "Grilled chicken, melted cheese and a trio of house sauces rolled together.", category: "rolls", image: img("photo-1626242108323-cc46c98acdea"), badge: null, hasSizes: false, price: 300, sortOrder: 6 },
 
     // Shawarma
     { slug: "chicken-shawarma", name: "Chicken Shawarma", description: "Slow-roasted spiced chicken, garlic sauce and pickles in soft Arabic bread.", category: "shawarma", image: img(SHAWARMA_IMG), badge: "BEST SELLER", hasSizes: false, price: 220, sortOrder: 1 },
-    { slug: "chicken-cheese-shawarma", name: "Chicken Cheese Shawarma", description: "Slow-roasted spiced chicken, melted cheese, garlic sauce and pickles in soft Arabic bread.", category: "shawarma", image: img("photo-1606491196677-7c0ca8f35155"), badge: null, hasSizes: false, price: 240, sortOrder: 2 },
-    { slug: "zinger-shawarma", name: "Zinger Shawarma", description: "Crispy fried chicken fillet, garlic sauce and pickles in soft Arabic bread.", category: "shawarma", image: img("photo-1633321079001-2c1b3b3b3b3b"), badge: null, hasSizes: false, price: 270, sortOrder: 3 },
+    { slug: "chicken-cheese-shawarma", name: "Chicken Cheese Shawarma", description: "Slow-roasted spiced chicken, melted cheese, garlic sauce and pickles in soft Arabic bread.", category: "shawarma", image: img("photo-1629450748686-c86699b710ac"), badge: null, hasSizes: false, price: 240, sortOrder: 2 },
+    { slug: "zinger-shawarma", name: "Zinger Shawarma", description: "Crispy fried chicken fillet, garlic sauce and pickles in soft Arabic bread.", category: "shawarma", image: img("photo-1629450748686-c86699b710ac"), badge: null, hasSizes: false, price: 270, sortOrder: 3 },
     { slug: "zinger-cheese-shawarma", name: "Zinger Cheese Shawarma", description: "Crispy fried chicken fillet, melted cheese, garlic sauce and pickles in soft Arabic bread.", category: "shawarma", image: img("photo-1629450748686-c86699b710ac"), badge: null, hasSizes: false, price: 290, sortOrder: 4 },
 
     // Platters
@@ -110,15 +117,15 @@ async function main() {
 
     // Fried Chicken
     { slug: "crispy-hot-wings", name: "Crispy Hot Wings", description: "10 pieces of crispy chicken wings tossed in a spicy hot sauce.", category: "fried-chicken", image: img(CHICKEN_IMG), badge: "SPICY", hasSizes: false, price: 700, sortOrder: 1 },
-    { slug: "peri-peri-wings", name: "Peri Peri Wings", description: "10 pieces of crispy chicken wings tossed in a fiery peri peri sauce.", category: "fried-chicken", image: img("photo-1527477396000-e5ed9028e4e9"), badge: null, hasSizes: false, price: 700, sortOrder: 2 },
+    { slug: "peri-peri-wings", name: "Peri Peri Wings", description: "10 pieces of crispy chicken wings tossed in a fiery peri peri sauce.", category: "fried-chicken", image: img("photo-1608032077018-c9aad9565d29"), badge: null, hasSizes: false, price: 700, sortOrder: 2 },
     { slug: "oven-baked-wings", name: "Oven Baked Wings", description: "10 pieces of tender chicken wings baked until the edges caramelise.", category: "fried-chicken", image: img("photo-1608032077018-c9aad9565d29"), badge: null, hasSizes: false, price: 700, sortOrder: 3 },
     { slug: "chicken-nuggets", name: "Chicken Nuggets", description: "10 pieces of crispy chicken nuggets served with your choice of dip.", category: "fried-chicken", image: img("photo-1606755962773-d324e0a13086"), badge: null, hasSizes: false, price: 650, sortOrder: 4 },
 
     // Drinks
-    { slug: "300ml-soft-drink", name: "300ml Soft Drink", description: "A chilled 300ml soft drink, ice-cold from the fridge.", category: "drinks", image: img(DRINK_IMG), badge: null, hasSizes: false, price: 100, sortOrder: 1 },
-    { slug: "500ml-soft-drink", name: "500ml Soft Drink", description: "A chilled 500ml soft drink for a solo meal.", category: "drinks", image: img("photo-1622495966227-cb9f3d3e3e3d"), badge: null, hasSizes: false, price: 130, sortOrder: 2 },
-    { slug: "1-liter-soft-drink", name: "1 Liter Soft Drink", description: "A 1 litre bottle of chilled soft drink for sharing.", category: "drinks", image: img("photo-1629186235045-80d4147d90dc"), badge: null, hasSizes: false, price: 150, sortOrder: 3 },
-    { slug: "1-5-liter-soft-drink", name: "1.5 Liter Soft Drink", description: "A 1.5 litre bottle of chilled soft drink for the whole table.", category: "drinks", image: img("photo-1437418747332-7d649c93b3e4"), badge: null, hasSizes: false, price: 200, sortOrder: 4 },
+    { slug: "300ml-soft-drink", name: "300ml Soft Drink", description: "A chilled 300ml soft drink, ice-cold from the fridge.", category: "drinks", image: COKE_CAN, badge: null, hasSizes: false, price: 100, sortOrder: 1 },
+    { slug: "500ml-soft-drink", name: "500ml Soft Drink", description: "A chilled 500ml soft drink for a solo meal.", category: "drinks", image: PEPSI_BOTTLE, badge: null, hasSizes: false, price: 130, sortOrder: 2 },
+    { slug: "1-liter-soft-drink", name: "1 Liter Soft Drink", description: "A 1 litre bottle of chilled soft drink for sharing.", category: "drinks", image: SPRITE_BOTTLE, badge: null, hasSizes: false, price: 150, sortOrder: 3 },
+    { slug: "1-5-liter-soft-drink", name: "1.5 Liter Soft Drink", description: "A 1.5 litre bottle of chilled soft drink for the whole table.", category: "drinks", image: COKE_LARGE, badge: null, hasSizes: false, price: 200, sortOrder: 4 },
   ];
 
   for (const it of items) {
@@ -151,7 +158,7 @@ async function main() {
     { slug: "deal-5", name: "Deal-5: Zinger Burger Combo", description: "5 Zinger Burgers and a 1.5L soft drink.", badge: "GROUP ORDER", section: "combo", price: 1850, image: img(BURGER_IMG), sortOrder: 5, items: ["5 Zinger Burgers", "1.5L Soft Drink"] },
     { slug: "deal-6", name: "Deal-6: Regular Pizzas & Pasta Combo", description: "2 regular pizzas, 1 large special pasta and a 1L soft drink.", badge: "SHARING COMBO", section: "combo", price: 1850, image: img(PASTA_IMG), sortOrder: 6, items: ["2 Regular Pizzas", "1 Large Special Pasta", "1L Soft Drink"] },
     { slug: "deal-7", name: "Deal-7: Medium Pizza & Burger Combo", description: "1 medium pizza, 2 zinger burgers and a 1L soft drink.", badge: "MIXED CRAVING", section: "combo", price: 1900, image: img("photo-1565299624946-b28f40a0ae38"), sortOrder: 7, items: ["1 Medium Pizza", "2 Zinger Burgers", "1L Soft Drink"] },
-    { slug: "deal-8", name: "Deal-8: Large Pizzas Combo", description: "2 large pizzas and a 1.5L soft drink.", badge: "PARTY SIZE", section: "combo", price: 2850, image: img("photo-1604382355076-af4b0ebee036"), sortOrder: 8, items: ["2 Large Pizzas", "1.5L Soft Drink"] },
+    { slug: "deal-8", name: "Deal-8: Large Pizzas Combo", description: "2 large pizzas and a 1.5L soft drink.", badge: "PARTY SIZE", section: "combo", price: 2850, image: img("photo-1565299624946-b28f40a0ae38"), sortOrder: 8, items: ["2 Large Pizzas", "1.5L Soft Drink"] },
     { slug: "deal-9", name: "Deal-9: XL Pizza Deal", description: "1 extra large pizza and a 1.5L soft drink.", badge: "HUNGRY TABLE", section: "combo", price: 1900, image: img("photo-1571997478779-2adcbbe9ab2f"), sortOrder: 9, items: ["1 Extra Large Pizza", "1.5L Soft Drink"] },
 
     // Choice Box
