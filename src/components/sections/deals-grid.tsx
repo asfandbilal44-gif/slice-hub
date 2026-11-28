@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import type { Deal } from "@/lib/types";
 import { useCart } from "@/store/cart";
 import { formatRs } from "@/lib/site";
+import { DealCountdown } from "@/components/sections/deal-countdown";
 import { Plus, Check } from "lucide-react";
 
 const badgeStyles: Record<string, string> = {
@@ -111,6 +112,11 @@ function DealCard({
             </li>
           )}
         </ul>
+
+        {/* Countdown — urgency, KFC/FoodPanda style */}
+        <div className="mt-2">
+          <DealCountdown />
+        </div>
 
         {/* Footer: price + add */}
         <div className="flex items-center justify-between mt-3 pt-3 border-t border-border">

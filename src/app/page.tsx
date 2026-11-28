@@ -1,5 +1,6 @@
 import { db } from "@/lib/db";
 import { TopBar } from "@/components/site/top-bar";
+import { DeliveryStrip } from "@/components/site/delivery-strip";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import { Hero } from "@/components/sections/hero";
@@ -8,6 +9,7 @@ import { PopularNow } from "@/components/sections/popular";
 import { DealsGrid } from "@/components/sections/deals-grid";
 import { SignatureMenu } from "@/components/sections/signature-menu";
 import { FullMenu } from "@/components/sections/full-menu";
+import { RecentlyViewed } from "@/components/sections/recently-viewed";
 import { CtaBanner } from "@/components/sections/cta-banner";
 import { Testimonials } from "@/components/sections/testimonials";
 import { ItemModal } from "@/components/menu/item-modal";
@@ -50,6 +52,7 @@ export default async function Home() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <TopBar />
+      <DeliveryStrip />
       <Header />
 
       <main className="flex-1">
@@ -98,6 +101,9 @@ export default async function Home() {
 
         {/* Full menu with search + tabs */}
         <FullMenu items={allItems as MenuItem[]} categories={categoriesTyped} />
+
+        {/* Recently viewed — only appears after a user opens an item (localStorage) */}
+        <RecentlyViewed items={allItems as MenuItem[]} />
 
         {/* All deals (combos + choice box) */}
         <section id="all-deals" className="py-12 sm:py-16 bg-cream">

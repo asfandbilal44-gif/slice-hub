@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import type { MenuItem } from "@/lib/types";
@@ -8,6 +8,7 @@ import { pizzaSizes, itemPrice } from "@/lib/types";
 import { extrasFor, ratingFor, isNew } from "@/lib/food-flags";
 import { useCart } from "@/store/cart";
 import { useFavorites } from "@/store/favorites";
+import { useRecent } from "@/store/recent";
 import { useItemModal } from "@/store/modal";
 import { formatRs } from "@/lib/site";
 import {
@@ -25,6 +26,11 @@ import {
 export function ItemModal() {
   const item = useItemModal((s) => s.item);
   const close = useItemModal((s) => s.close);
+
+  // Track recently viewed — push the slug whenever a new item opens.
+  useEffect(() => {
+    if (item) useRecent.getState().push(item.slug);
+  }, [item]);
 
   return (
     <Dialog open={!!item} onOpenChange={(v) => !v && close()}>

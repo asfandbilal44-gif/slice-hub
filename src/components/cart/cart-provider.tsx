@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   Sheet,
   SheetContent,
@@ -8,7 +8,8 @@ import {
   SheetTitle,
   SheetDescription,
 } from "@/components/ui/sheet";
-import { useCart } from "@/store/cart";
+import { useCart, type CartLine } from "@/store/cart";
+import { toast } from "@/hooks/use-toast";
 import { useFavorites } from "@/store/favorites";
 import { siteConfig, formatRs } from "@/lib/site";
 import { Minus, Plus, Trash2, ShoppingBag, X, MessageCircle } from "lucide-react";
@@ -17,6 +18,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const open = useCart((s) => s.open);
   const setOpen = useCart((s) => s.setOpen);
   const [mounted, setMounted] = useState(false);
+  const prevMapRef = useRef<Map<string, number>>(new Map());
 
   // mounted guard avoids SSR/client mismatch with persisted cart state
   useEffect(() => {
@@ -24,6 +26,35 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setMounted(true);
     // favourites hydrate after mount — prevents SSR/CSR text mismatch
     void useFavorites.persist.rehydrate();
+  }, []);
+
+  // Toast on add-to-bag — fires whenever any line's qty increases (new item or bump).
+  // Baseline is captured from the hydrated store so persisted carts don't toast on load.
+  useEffect(() => {
+    prevMapRef.current = new Map(
+      useCart.getState().lines.map((l) => [l.key, l.qty])
+    );
+    const unsub = useCart.subscribe((state) => {
+      const prev = prevMapRef.current;
+      let added: CartLine | null = null;
+      for (const l of state.lines) {
+        if (l.qty > (prev.get(l.key) ?? 0)) {
+          added = l;
+          break;
+        }
+      }
+      if (added) {
+        const name =
+          added.kind === "item" && added.size
+            ? `${added.name} (${added.size})`
+            : added.name;
+        toast({ title: "Added to bag", description: name });
+      }
+      prevMapRef.current = new Map(
+        state.lines.map((l) => [l.key, l.qty])
+      );
+    });
+    return unsub;
   }, []);
 
   return (
