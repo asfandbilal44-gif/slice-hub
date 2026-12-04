@@ -17,8 +17,6 @@ import { ItemModal } from "@/components/menu/item-modal";
 import type { Deal, MenuItem, Category } from "@/lib/types";
 import { ArrowRight } from "lucide-react";
 
-export const instant = false;
-
 const SIGNATURE_SLUGS = [
   "chicken-tikka",
   "chicken-supreme",
